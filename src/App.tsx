@@ -1,30 +1,35 @@
-import "./App.css";
-import About from "./components/About";
-import Contact from "./components/Contact";
-import Experience from "./components/Experience";
-import Footer from "./components/Footer";
-import Hero from "./components/Hero";
-import Projects from "./components/Projects";
-import Skills from "./components/Skills";
-import { FloatingNav } from "./components/ui/FloatingNav";
-import { navItems } from "./data";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+import About from "@/components/sections/About";
+import Contact from "@/components/sections/Contact";
+import Education from "@/components/sections/Education";
+import Experience from "@/components/sections/Experience";
+import Hero from "@/components/sections/Hero";
+import Projects from "@/components/sections/Projects";
+import Skills from "@/components/sections/Skills";
 
-function App() {
-  document.title = "Dawit Yimer";
-  return (
-    <main className="relative bg-black-100 text-white flex flex-col justify-center items-center overflow-clip mx-auto sm:px-10 px-5">
-      <div className="max-w-7xl w-full">
-        <FloatingNav navItems={navItems} />
-        <Hero />
+const App = () => (
+  <div id="top">
+    <a
+      href="#main"
+      className="sr-only z-50 rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      Skip to content
+    </a>
+    <Header />
+    <main id="main" tabIndex={-1} className="outline-none">
+      <Hero />
+      <div className="margin-line relative mx-auto max-w-6xl px-5 sm:px-8">
         <About />
         <Projects />
-        <Skills />
         <Experience />
+        <Skills />
+        <Education />
         <Contact />
-        <Footer />
       </div>
     </main>
-  );
-}
+    <Footer />
+  </div>
+);
 
 export default App;

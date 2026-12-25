@@ -1,16 +1,45 @@
 <!doctype html>
 <html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/src/assets/favicon.ico" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dawit Yimer</title>
-</head>
-
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
-</body>
-
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dawit Yimer, software engineer</title>
+    <meta
+      name="description"
+      content="Dawit Yimer is a software engineer in Addis Ababa who builds full-stack web applications and enterprise systems with Python, Django, React and Next.js."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Dawit Yimer, software engineer" />
+    <meta
+      property="og:description"
+      content="Full-stack web applications, enterprise systems and the infrastructure behind them."
+    />
+    <meta
+      property="og:url"
+      content="https://portfolio-three-umber-69.vercel.app/"
+    />
+    <meta
+      property="og:image"
+      content="https://portfolio-three-umber-69.vercel.app/og.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Set the theme before first paint so the page never flashes.
+      (function () {
+        var saved;
+        try {
+          saved = localStorage.getItem("theme");
+        } catch (e) {}
+        var dark = saved
+          ? saved === "dark"
+          : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", dark);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

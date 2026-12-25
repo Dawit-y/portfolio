@@ -1,50 +1,30 @@
-# React + TypeScript + Vite
+# Dawit Yimer's portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React, Vite, Tailwind CSS 4 and [shadcn/ui](https://ui.shadcn.com), using the
+[Notebook theme](https://tweakcn.com/r/themes/notebook.json) from tweakcn.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
-
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```sh
+npm install
+npm run dev
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+`npm run build` type-checks and builds to `dist`; `npm run lint` runs ESLint.
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
+## Change the content
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
+- Projects, jobs, skills, certificates and links: `src/data/index.ts`
+- Intro and About text: `src/components/sections/Hero.tsx` and `About.tsx`
+- CV: replace `src/assets/Dawit-Yimer-cv.pdf`
+- Colors and fonts: `src/index.css`
+
+## Contact form
+
+The form sends through EmailJS and reads these variables from `.env`:
+
+```
+VITE_APP_EMAILJS_SERVICE_ID
+VITE_APP_EMAILJS_TEMPLATE_ID
+VITE_APP_EMAILJS_PUBLIC_KEY
 ```
